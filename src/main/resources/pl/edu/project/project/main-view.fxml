@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pl.edu.project.project.controller.MainController">
+
+    <top>
+        <MenuBar>
+            <Menu text="Plik">
+                <MenuItem text="Otwórz PPM..." onAction="#handleOpenPPM"/>
+                <MenuItem text="Otwórz JPEG..." onAction="#handleOpenJPEG"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Zapisz jako JPEG..." onAction="#handleSaveJPEG"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Wyjście" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="Przetwarzanie">
+                <MenuItem text="Test: ściemnij obraz" onAction="#handleDarken"/>
+                <MenuItem text="Skalowanie liniowe kolorów" onAction="#handleScaleColors"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <Pane fx:id="imageContainer"
+              style="-fx-background-color: #333;"
+              onScroll="#handleScroll"
+              onMousePressed="#handleMousePressed"
+              onMouseDragged="#handleMouseDragged"
+              onMouseMoved="#handleMouseMoved">
+            <ImageView fx:id="imageView" preserveRatio="true" smooth="true"/>
+        </Pane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label fx:id="statusLabel" text="Gotowy"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="pixelInfoLabel" text="R: - G: - B: -"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
