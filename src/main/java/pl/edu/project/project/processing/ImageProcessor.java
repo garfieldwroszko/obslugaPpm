@@ -4,20 +4,14 @@ import pl.edu.project.project.model.ImageModel;
 
 public class ImageProcessor {
 
-    /**
-     * Wykonuje liniowe skalowanie kolorów (rozciąganie histogramu).
-     * Dla każdego kanału R, G, B niezależnie znajduje min i max,
-     * a następnie rozciąga wartości do zakresu 0-255.
-     *
-     * @param source obraz źródłowy
-     * @return NOWY obraz (nie modyfikuje źródłowego)
-     */
+    //liniowe skalowanie kolorów (rozciąganie histogramu).
+     //@param source obraz źródłowy
     public static ImageModel scaleColorsLinear(ImageModel source) {
         int width = source.getWidth();
         int height = source.getHeight();
         int[] srcPixels = source.getPixels();
 
-        // 1. Znajdź min i max dla każdego kanału
+        //min i max dla każdego kanału
         int minR = 255, maxR = 0;
         int minG = 255, maxG = 0;
         int minB = 255, maxB = 0;
@@ -39,12 +33,12 @@ public class ImageProcessor {
         System.out.println("Zakres G: [" + minG + ", " + maxG + "]");
         System.out.println("Zakres B: [" + minB + ", " + maxB + "]");
 
-        // 2. Oblicz współczynniki skalowania (a * x + b)
+        //współczynniki skalowania (a * x + b)
         double scaleR = (maxR == minR) ? 1.0 : 255.0 / (maxR - minR);
         double scaleG = (maxG == minG) ? 1.0 : 255.0 / (maxG - minG);
         double scaleB = (maxB == minB) ? 1.0 : 255.0 / (maxB - minB);
 
-        // 3. Utwórz nowy obraz i przeskaluj piksele
+        //nowy obraz i przeskalowanie pikseli
         ImageModel result = new ImageModel(width, height);
         int[] dstPixels = result.getPixels();
 
@@ -58,7 +52,7 @@ public class ImageProcessor {
             int newG = (int) Math.round((g - minG) * scaleG);
             int newB = (int) Math.round((b - minB) * scaleB);
 
-            // Zabezpieczenie przed przekroczeniem zakresu
+            //zabezpieczenie przed przekroczeniem zakresu
             newR = Math.max(0, Math.min(255, newR));
             newG = Math.max(0, Math.min(255, newG));
             newB = Math.max(0, Math.min(255, newB));

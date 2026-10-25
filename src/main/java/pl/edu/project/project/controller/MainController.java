@@ -47,7 +47,7 @@ public class MainController {
         System.out.println("Kontroler zainicjalizowany.");
         statusLabel.setText("Gotowy. Wybierz Plik -> Otwórz PPM.");
 
-        // Gdy kontener zmienia rozmiar, obraz musi zostać wycentrowany na nowo
+        //przy zmianie rozmiaru kontenru, obraz trzeba wycentrować na nowow
         imageContainer.widthProperty().addListener((obs, oldV, newV) -> centerImage());
         imageContainer.heightProperty().addListener((obs, oldV, newV) -> centerImage());
     }
@@ -56,7 +56,7 @@ public class MainController {
         this.primaryStage = primaryStage;
     }
 
-    // --- Wczytanie obrazu PPM ---
+    //wczytanie obrazu ppm
     @FXML
     private void handleOpenPPM() {
         FileChooser fileChooser = new FileChooser();
@@ -81,7 +81,7 @@ public class MainController {
             statusLabel.setText("Błąd wczytywania PPM.");
         }
     }
-    // --- Metoda pomocnicza: centruje obraz w kontenerze ---
+    //metoda pomocnicza: centrowanie obrazu w kontenerze
     private void centerImage() {
         if (imageView.getImage() == null) return;
         double imgW = imageView.getImage().getWidth();
@@ -122,7 +122,7 @@ public class MainController {
             return;
         }
 
-        // 1. Wybór pliku docelowego
+        //wybór pliku docelowego
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Zapisz jako JPEG");
         fileChooser.getExtensionFilters().add(
@@ -132,9 +132,7 @@ public class MainController {
 
         File file = fileChooser.showSaveDialog(primaryStage);
         if (file == null) return;
-
-        // 2. Wybór stopnia kompresji
-        // 0 = maksymalna kompresja (najgorsza jakość), 100 = najlepsza jakość
+        //wybór stopnia kompresji
         ChoiceDialog<String> qualityDialog = new ChoiceDialog<>(
                 "75 (domyślna)",
                 "10 (bardzo słaba jakość, mały plik)",
@@ -151,11 +149,10 @@ public class MainController {
         Optional<String> result = qualityDialog.showAndWait();
         if (result.isEmpty()) return;
 
-        // Wyciągamy liczbę z wybranego stringa (np. "75 (domyślna)" -> 75)
         int qualityPercent = Integer.parseInt(result.get().split(" ")[0]);
         float quality = qualityPercent / 100.0f;
 
-        // 3. Zapis
+        //zapis
         try {
             statusLabel.setText("Zapisywanie: " + file.getName() + " (jakość: " + qualityPercent + "%)...");
             JPEGHandler.saveJPEG(currentImageModel, file, quality);
@@ -207,9 +204,7 @@ public class MainController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
-    // --- ZOOM ---
-    // --- ZOOM (skalowanie względem środka kontenera) ---
+    //zoom - skalowanie względem środka kontenera
     @FXML
     private void handleScroll(ScrollEvent event) {
         double zoomFactor = 1.05;
@@ -220,27 +215,27 @@ public class MainController {
         double oldScale = imageView.getScaleX();
         double newScale = oldScale * zoomFactor;
 
-        // Ograniczenie zakresu zoomu
+        //ograniczenie zakresu zoomu
         if (newScale < 0.05 || newScale > 50) {
             return;
         }
 
-        // 1. Pivot w układzie RODZICA (imageContainer) – środek kontenera
+        //pivot w układzie parent (imageContainer) – środek kontenera
         double pivotX = imageContainer.getWidth() / 2;
         double pivotY = imageContainer.getHeight() / 2;
 
-        // 2. Znajdź punkt w układzie LOKALNYM ImageView, który odpowiada pivotowi.
-        //    (parentToLocal uwzględnia aktualny translate i scale ImageView)
+        //punkt w układzie LOKALNYM ImageView, który odpowiada dla pivot
+        // parentToLocal - aktualny translate i scale ImageView
         Point2D pivotInImage = imageView.parentToLocal(pivotX, pivotY);
 
-        // 3. Zmień skalę
+        //zmiana skali
         imageView.setScaleX(newScale);
         imageView.setScaleY(newScale);
 
-        // 4. Sprawdź, gdzie teraz znajduje się ten punkt w układzie rodzica
+        //gdzie teraz oznaczony punkt w ukłądzie rodzica
         Point2D newPivotInParent = imageView.localToParent(pivotInImage);
 
-        // 5. Skoryguj translate, żeby pivot wrócił na swoje miejsce
+        //korygowanie translate, pivot wraca na swoje miejsce
         double dx = pivotX - newPivotInParent.getX();
         double dy = pivotY - newPivotInParent.getY();
 
@@ -250,7 +245,7 @@ public class MainController {
         event.consume();
     }
 
-    // --- PAN (przeciąganie) ---
+    //przeciaganie
     @FXML
     private void handleMousePressed(MouseEvent event) {
         dragStartX = event.getSceneX();
@@ -268,7 +263,7 @@ public class MainController {
         imageView.setTranslateY(translateStartY + deltaY);
     }
 
-    // --- ODCZYT PIKSLI ---
+    //odczyty piksli
     @FXML
     private void handleMouseMoved(MouseEvent event) {
         if (currentImageModel == null) return;

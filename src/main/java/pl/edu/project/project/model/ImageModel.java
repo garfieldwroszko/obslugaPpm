@@ -3,7 +3,7 @@ package pl.edu.project.project.model;
 public class ImageModel {
     private int width;
     private int height;
-    private int[] pixels; // Tablica pikseli w formacie ARGB
+    private int[] pixels; //tablica pikseli w formacie ARGB
 
     public ImageModel(int width, int height) {
         this.width = width;
@@ -23,7 +23,7 @@ public class ImageModel {
         return pixels;
     }
 
-    // Metoda pomocnicza do ustawiania piksela
+    //pomocnicza do ustawiania piksela
     public void setPixel(int x, int y, int r, int g, int b) {
         if (x >= 0 && x < width && y >= 0 && y < height) {
             // Składamy kolor w formacie ARGB (Alpha = 255, czyli pełne krycie)
@@ -32,7 +32,7 @@ public class ImageModel {
         }
     }
 
-    // Metoda pomocnicza do pobierania składowych koloru
+    //pomocnicza do pobierania składowych koloru
     public int getRed(int x, int y) {
         return (pixels[y * width + x] >> 16) & 0xFF;
     }
