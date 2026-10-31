@@ -230,6 +230,7 @@ public class MainController {
 
         //zmiana skali
         imageView.setScaleX(newScale);
+
         imageView.setScaleY(newScale);
 
         //gdzie teraz oznaczony punkt w ukłądzie rodzica

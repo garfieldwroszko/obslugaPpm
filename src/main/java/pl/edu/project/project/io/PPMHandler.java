@@ -49,9 +49,9 @@ public class PPMHandler {
         }
     }
 
-    // --- SZYBKA Implementacja P3 (ASCII) ---
+    // -szybkie P3 ascii
     private static ImageModel readP3Fast(BufferedInputStream bis) throws IOException {
-        // Wczytujemy CAŁY plik do tablicy bajtów dla maksymalnej wydajności.
+        //wczytanie całego pliku to tablicy bajtów dla maksymalnej wydajnosći
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         byte[] buffer = new byte[8192];
         int bytesRead;
@@ -60,7 +60,7 @@ public class PPMHandler {
         }
         byte[] data = baos.toByteArray();
 
-        int[] index = {0}; // Używamy tablicy, aby móc modyfikować indeks wewnątrz metody
+        int[] index = {0}; // tablicado przekazania indeksu przez referencję, aby mozna było modyfikować indeks wewnątrz metody
         int length = data.length;
 
         int width = readIntFromBytes(data, index, length);

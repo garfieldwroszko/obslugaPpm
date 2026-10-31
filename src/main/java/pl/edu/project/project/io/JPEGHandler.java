@@ -70,7 +70,7 @@ public class JPEGHandler {
             param.setCompressionQuality(quality);
         }
 
-        //zapisujemy do pliku
+        //zapis do pliku
         try (ImageOutputStream outputStream = ImageIO.createImageOutputStream(file)) {
             writer.setOutput(outputStream);
             IIOImage ioImage = new IIOImage(bufferedImage, null, null);
