@@ -49,9 +49,9 @@ public class PPMHandler {
         }
     }
 
-    // --- SZYBKA Implementacja P3 (ASCII) ---
+    // -szybkie P3 ascii
     private static ImageModel readP3Fast(BufferedInputStream bis) throws IOException {
-        // Wczytujemy CAŁY plik do tablicy bajtów dla maksymalnej wydajności.
+        //wczytanie całego pliku to tablicy bajtów dla maksymalnej wydajnosći
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         byte[] buffer = new byte[8192];
         int bytesRead;
@@ -60,7 +60,7 @@ public class PPMHandler {
         }
         byte[] data = baos.toByteArray();
 
-        int[] index = {0}; // Używamy tablicy, aby móc modyfikować indeks wewnątrz metody
+        int[] index = {0}; // tablicado przekazania indeksu przez referencję, aby mozna było modyfikować indeks wewnątrz metody
         int length = data.length;
 
         int width = readIntFromBytes(data, index, length);
@@ -94,11 +94,11 @@ public class PPMHandler {
         return image;
     }
 
-    // --- Metoda pomocnicza do szybkiego czytania liczb z byte[] ---
+    //metoda pomocnicza, szybkie czytanie liczb z byte[]
     private static int readIntFromBytes(byte[] data, int[] index, int length) throws IOException {
         int i = index[0];
 
-        // 1. Pomijamy białe znaki i komentarze
+        //pominięcie białych znaków i komentarzy
         while (i < length) {
             char c = (char) (data[i] & 0xFF);
             if (c == '#') {
@@ -115,7 +115,7 @@ public class PPMHandler {
             throw new IOException("Nieoczekiwany koniec pliku podczas czytania liczby.");
         }
 
-        // 2. Czytamy cyfry
+        //czytanie cyfr
         int value = 0;
         while (i < length) {
             char c = (char) (data[i] & 0xFF);
@@ -131,7 +131,7 @@ public class PPMHandler {
         return value;
     }
 
-    // --- Implementacja P6 (Binary) ---
+    //implementacja dla p6 (binarna)
     private static ImageModel readP6(BufferedInputStream bis) throws IOException {
         int width = Integer.parseInt(readToken(bis));
         int height = Integer.parseInt(readToken(bis));
@@ -141,7 +141,7 @@ public class PPMHandler {
             throw new IOException("Obsługiwane są tylko wartości maxVal <= 255 dla P6");
         }
 
-        // KROK KRYTYCZNY: Zjadamy dokładnie jeden biały znak po maxVal
+        //pomienięcie dokładnie jednego białego znaku po maxVal
         bis.mark(1);
         int nextByte = bis.read();
         if (nextByte == -1) {
@@ -151,7 +151,7 @@ public class PPMHandler {
         if (!Character.isWhitespace(nextByte)) {
             bis.reset();
         } else {
-            // Sprawdzamy, czy nie ma drugiego białego znaku (np. \r\n w Windows)
+            //czy nie ma drugiego białego znaku
             bis.mark(1);
             int anotherByte = bis.read();
             if (anotherByte == -1 || !Character.isWhitespace(anotherByte)) {
@@ -182,9 +182,7 @@ public class PPMHandler {
         return image;
     }
 
-    // --- Metody pomocnicze ---
-
-    // Czyta pojedynczy token (ciąg znaków) z pominięciem komentarzy i białych znaków.
+    // odczytanie pojedynczego tokenu (ciąg znaków) z pominięciem komentarzy i białych znakow
     private static String readToken(BufferedInputStream bis) throws IOException {
         StringBuilder sb = new StringBuilder();
         int c;
