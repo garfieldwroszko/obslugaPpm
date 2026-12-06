@@ -16,11 +16,28 @@
                 <SeparatorMenuItem/>
                 <MenuItem text="Zapisz jako JPEG..." onAction="#handleSaveJPEG"/>
                 <SeparatorMenuItem/>
+                <MenuItem text="Przywróć oryginał" onAction="#handleRestoreOriginal"/>
+                <SeparatorMenuItem/>
                 <MenuItem text="Wyjście" onAction="#handleExit"/>
             </Menu>
-            <Menu text="Przetwarzanie">
+            <Menu text="Histogram">
+                <MenuItem text="Pokaż histogram" onAction="#handleShowHistogram"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Rozszerzenie histogramu" onAction="#handleScaleColors"/>
+                <MenuItem text="Wyrównanie histogramu (jasność)" onAction="#handleEqualizeLuminance"/>
+                <MenuItem text="Wyrównanie histogramu (R, G, B osobno)" onAction="#handleEqualizeRGB"/>
+                <SeparatorMenuItem/>
                 <MenuItem text="Test: ściemnij obraz" onAction="#handleDarken"/>
-                <MenuItem text="Skalowanie liniowe kolorów" onAction="#handleScaleColors"/>
+            </Menu>
+            <Menu text="Binaryzacja">
+                <MenuItem text="1. Próg ręczny..." onAction="#handleThresholdManual"/>
+                <MenuItem text="2. Procentowa selekcja czarnego..." onAction="#handleThresholdPercentBlack"/>
+                <MenuItem text="3. Selekcja iteratywna średniej" onAction="#handleThresholdMeanIterative"/>
+                <MenuItem text="4. Selekcja entropii" onAction="#handleThresholdEntropy"/>
+                <MenuItem text="5. Błąd minimalny" onAction="#handleThresholdMinimumError"/>
+                <MenuItem text="6. Rozmyty błąd minimalny" onAction="#handleThresholdFuzzy"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Porównaj progi wszystkich metod" onAction="#handleCompareThresholds"/>
             </Menu>
         </MenuBar>
     </top>

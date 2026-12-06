@@ -17,12 +17,12 @@ public class Main extends Application {
             FXMLLoader loader = new FXMLLoader(Main.class.getResource("main-view.fxml"));
             BorderPane root = loader.load();
 
-            // Pobieramy kontroler i przekazujemy mu Stage
+            //pobranie kontroler i przekazujemy mu Stage
             MainController controller = loader.getController();
             controller.setPrimaryStage(primaryStage);
 
             Scene scene = new Scene(root, 1024, 768);
-            primaryStage.setTitle("Projekt #2 - Formaty graficzne");
+            primaryStage.setTitle("Projekt #5 - Histogram i binaryzacja");
             primaryStage.setScene(scene);
             primaryStage.show();
 
