@@ -13,8 +13,6 @@ import java.io.IOException;
 import java.util.Iterator;
 
 public class JPEGHandler {
-
-    //wczytanie JPEG i konwersja do wewnętrznego ImageModel
     public static ImageModel loadJPEG(File file) throws ImageLoadException {
         if (!file.exists()) {
             throw new ImageLoadException("Plik nie istnieje: " + file.getName());
@@ -43,34 +41,23 @@ public class JPEGHandler {
             throw new ImageLoadException("Błąd odczytu JPEG: " + e.getMessage(), e);
         }
     }
-     //zapisImageModel do pliku JPEG z okreslona jakoscia kompresjii
-     //@param image obraz do zapisania
-     //@param file plik docelowy
-     //@param quality jakość od 0.0 do 1.0
     public static void saveJPEG(ImageModel image, File file, float quality) throws IOException {
         int width = image.getWidth();
         int height = image.getHeight();
-
-        //konwersja int[] ARGB na BufferedImage
         BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         bufferedImage.setRGB(0, 0, width, height, image.getPixels(), 0, width);
-
-        //znalezienie writer dla formatu JPEG
         Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpg");
         if (!writers.hasNext()) {
             throw new IOException("Brak dostępnego writera JPEG w systemie.");
         }
         ImageWriter writer = writers.next();
 
-        //parametry kompresji
         ImageWriteParam param = writer.getDefaultWriteParam();
         if (param.canWriteCompressed()) {
             param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-            // Jakość: 0.0 – maksymalna kompresja, 1.0 – brak kompresji
             param.setCompressionQuality(quality);
         }
 
-        //zapis do pliku
         try (ImageOutputStream outputStream = ImageIO.createImageOutputStream(file)) {
             writer.setOutput(outputStream);
             IIOImage ioImage = new IIOImage(bufferedImage, null, null);

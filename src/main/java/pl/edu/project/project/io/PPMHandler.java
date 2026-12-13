@@ -36,7 +36,7 @@ public class PPMHandler {
                 );
             }
         } catch (ImageLoadException e) {
-            throw e; // przepuszczamy dalej
+            throw e;
         } catch (NumberFormatException e) {
             throw new ImageLoadException(
                     "Uszkodzony nagłówek pliku PPM.\n" +
@@ -60,7 +60,7 @@ public class PPMHandler {
         }
         byte[] data = baos.toByteArray();
 
-        int[] index = {0}; // tablicado przekazania indeksu przez referencję, aby mozna było modyfikować indeks wewnątrz metody
+        int[] index = {0};
         int length = data.length;
 
         int width = readIntFromBytes(data, index, length);
@@ -87,18 +87,15 @@ public class PPMHandler {
                 b = (b * 255) / maxVal;
             }
 
-            // Składamy ARGB bezpośrednio w tablicy
             pixels[pixelIndex++] = (255 << 24) | (r << 16) | (g << 8) | b;
         }
 
         return image;
     }
 
-    //metoda pomocnicza, szybkie czytanie liczb z byte[]
     private static int readIntFromBytes(byte[] data, int[] index, int length) throws IOException {
         int i = index[0];
 
-        //pominięcie białych znaków i komentarzy
         while (i < length) {
             char c = (char) (data[i] & 0xFF);
             if (c == '#') {
@@ -115,7 +112,6 @@ public class PPMHandler {
             throw new IOException("Nieoczekiwany koniec pliku podczas czytania liczby.");
         }
 
-        //czytanie cyfr
         int value = 0;
         while (i < length) {
             char c = (char) (data[i] & 0xFF);
@@ -131,7 +127,6 @@ public class PPMHandler {
         return value;
     }
 
-    //implementacja dla p6 (binarna)
     private static ImageModel readP6(BufferedInputStream bis) throws IOException {
         int width = Integer.parseInt(readToken(bis));
         int height = Integer.parseInt(readToken(bis));
@@ -141,7 +136,6 @@ public class PPMHandler {
             throw new IOException("Obsługiwane są tylko wartości maxVal <= 255 dla P6");
         }
 
-        //pomienięcie dokładnie jednego białego znaku po maxVal
         bis.mark(1);
         int nextByte = bis.read();
         if (nextByte == -1) {
@@ -151,7 +145,6 @@ public class PPMHandler {
         if (!Character.isWhitespace(nextByte)) {
             bis.reset();
         } else {
-            //czy nie ma drugiego białego znaku
             bis.mark(1);
             int anotherByte = bis.read();
             if (anotherByte == -1 || !Character.isWhitespace(anotherByte)) {
@@ -182,7 +175,6 @@ public class PPMHandler {
         return image;
     }
 
-    // odczytanie pojedynczego tokenu (ciąg znaków) z pominięciem komentarzy i białych znakow
     private static String readToken(BufferedInputStream bis) throws IOException {
         StringBuilder sb = new StringBuilder();
         int c;

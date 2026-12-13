@@ -2,20 +2,10 @@ package pl.edu.project.project.processing;
 
 import pl.edu.project.project.model.ImageModel;
 
-/**
- * Binaryzacja i metody wyznaczania progu.
- * Wszystkie metody pracują na histogramie jasności (256 kubełków)
- * i zwracają próg T: piksele o jasności <= T stają się czarne, pozostałe białe.
- */
 public final class Thresholding {
 
     private Thresholding() {
     }
-
-    // ------------------------------------------------------------------
-    // binaryzacja
-    // ------------------------------------------------------------------
-
     public static ImageModel binarize(int[] gray, int width, int height, int threshold) {
         ImageModel result = new ImageModel(width, height);
         int[] dst = result.getPixels();
@@ -31,11 +21,6 @@ public final class Thresholding {
         return binarize(Histogram.toGray(source), source.getWidth(), source.getHeight(), threshold);
     }
 
-    // ------------------------------------------------------------------
-    // 2. Procentowa selekcja czarnego (Percent Black Selection)
-    // ------------------------------------------------------------------
-
-    //najmniejszy próg T, przy którym co najmniej percent% pikseli jest czarnych
     public static int percentBlack(int[] hist, double percent) {
         if (percent <= 0) return -1;  //nic nie jest czarne
         long n = Histogram.total(hist);
@@ -48,10 +33,6 @@ public final class Thresholding {
         return hist.length - 1;
     }
 
-    // ------------------------------------------------------------------
-    // 3. Selekcja iteratywna średniej (Mean Iterative Selection, Ridler–Calvard)
-    // ------------------------------------------------------------------
-
     public static int meanIterative(int[] hist) {
         double t = mean(hist, 0, hist.length - 1);
         if (Double.isNaN(t)) return 127;
@@ -61,7 +42,6 @@ public final class Thresholding {
             double m0 = mean(hist, 0, split);
             double m1 = mean(hist, split + 1, hist.length - 1);
 
-            //jedna z klas pusta - kończymy na bieżącym progu
             if (Double.isNaN(m0) || Double.isNaN(m1)) break;
 
             double newT = (m0 + m1) / 2.0;
@@ -74,11 +54,6 @@ public final class Thresholding {
         return (int) Math.floor(t);
     }
 
-    // ------------------------------------------------------------------
-    // 4. Selekcja entropii (Entropy Selection, Kapur–Sahoo–Wong)
-    // ------------------------------------------------------------------
-
-    //maksymalizacja sumy entropii tła i obiektu
     public static int entropy(int[] hist) {
         double n = Histogram.total(hist);
         double[] p = new double[hist.length];
@@ -117,11 +92,6 @@ public final class Thresholding {
         return bestT >= 0 ? bestT : meanIterative(hist);
     }
 
-    // ------------------------------------------------------------------
-    // 5. Błąd minimalny (Minimum Error, Kittler–Illingworth)
-    // ------------------------------------------------------------------
-
-    //minimalizacja J(T) = 1 + 2[P0 ln σ0 + P1 ln σ1] - 2[P0 ln P0 + P1 ln P1]
     public static int minimumError(int[] hist) {
         double n = Histogram.total(hist);
 
@@ -134,10 +104,8 @@ public final class Thresholding {
             double p0 = c0[0], var0 = c0[2];
             double p1 = c1[0], var1 = c1[2];
 
-            //klasy puste lub o zerowej wariancji pomijamy (log(0) nieokreślony)
             if (p0 <= 0 || p1 <= 0 || var0 <= 0 || var1 <= 0) continue;
 
-            //P ln σ = 0.5 * P ln σ²
             double j = 1 + (p0 * Math.log(var0) + p1 * Math.log(var1))
                     - 2 * (p0 * Math.log(p0) + p1 * Math.log(p1));
 
@@ -149,20 +117,13 @@ public final class Thresholding {
         return bestT >= 0 ? bestT : meanIterative(hist);
     }
 
-    // ------------------------------------------------------------------
-    // 6. Metoda rozmytego błędu minimalnego (Fuzzy Minimum Error, Huang–Wang)
-    // ------------------------------------------------------------------
-
-    //przynależność μ(g) = 1 / (1 + |g - m_klasy| / C), C = max - min;
-    //minimalizacja entropii rozmytej Σ h(g) * S(μ(g)),
-    //S(μ) = -μ ln μ - (1-μ) ln(1-μ)
     public static int fuzzyMinimumError(int[] hist) {
         int first = 0;
         while (first < hist.length && hist[first] == 0) first++;
         int last = hist.length - 1;
         while (last >= 0 && hist[last] == 0) last--;
 
-        if (first >= last) return Math.max(first, 0);  //jeden poziom szarości
+        if (first >= last) return Math.max(first, 0);
 
         double c = last - first;
         int bestT = first;
@@ -189,11 +150,6 @@ public final class Thresholding {
         return bestT;
     }
 
-    // ------------------------------------------------------------------
-    // funkcje pomocnicze
-    // ------------------------------------------------------------------
-
-    //średnia poziomów z przedziału [from, to], NaN gdy przedział pusty
     private static double mean(int[] hist, int from, int to) {
         double count = 0, sum = 0;
         for (int i = Math.max(0, from); i <= to && i < hist.length; i++) {
@@ -203,7 +159,6 @@ public final class Thresholding {
         return count == 0 ? Double.NaN : sum / count;
     }
 
-    //{prawdopodobieństwo klasy, średnia, wariancja}
     private static double[] classStats(int[] hist, int from, int to, double n) {
         double count = 0, sum = 0;
         for (int i = from; i <= to; i++) {

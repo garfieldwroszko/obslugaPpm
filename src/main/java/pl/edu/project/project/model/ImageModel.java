@@ -23,16 +23,13 @@ public class ImageModel {
         return pixels;
     }
 
-    //pomocnicza do ustawiania piksela
     public void setPixel(int x, int y, int r, int g, int b) {
         if (x >= 0 && x < width && y >= 0 && y < height) {
-            //skladany kolor w formacie ARGB (Alpha = 255, czyli pełne krycie)
             int argb = (255 << 24) | (r << 16) | (g << 8) | b;
             pixels[y * width + x] = argb;
         }
     }
 
-    //pomocnicza do pobierania składowych koloru
     public int getRed(int x, int y) {
         return (pixels[y * width + x] >> 16) & 0xFF;
     }

@@ -19,11 +19,6 @@ import pl.edu.project.project.processing.Histogram.Channel;
 
 import java.util.List;
 
-/**
- * Osobne okno z histogramami. Pokazuje obraz "przed" i opcjonalnie "po"
- * (dwie kolumny) oraz opcjonalnie zaznacza próg binaryzacji.
- * Jedno okno jest używane wielokrotnie - kolejne wywołania podmieniają treść.
- */
 public class HistogramWindow {
 
     private static final int CANVAS_W = 300;
@@ -49,12 +44,6 @@ public class HistogramWindow {
         return stage.isShowing();
     }
 
-    /**
-     * @param before    obraz przed operacją (wymagany)
-     * @param after     obraz po operacji albo null, gdy pokazujemy tylko jeden obraz
-     * @param channels  które kanały narysować (wiersze)
-     * @param threshold próg do zaznaczenia na histogramie jasności albo null
-     */
     public void show(String title, ImageModel before, ImageModel after,
                      List<Channel> channels, Integer threshold) {
         grid.getChildren().clear();
@@ -119,7 +108,6 @@ public class HistogramWindow {
             }
         }
 
-        //oś i podpisy 0 / 255
         gc.setStroke(Color.GRAY);
         gc.strokeLine(left, top + plotH + 0.5, left + plotW, top + plotH + 0.5);
         gc.setFill(Color.LIGHTGRAY);

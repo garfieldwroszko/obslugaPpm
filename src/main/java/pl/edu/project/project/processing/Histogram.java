@@ -2,9 +2,6 @@ package pl.edu.project.project.processing;
 
 import pl.edu.project.project.model.ImageModel;
 
-/**
- * Narzędzia do liczenia histogramów i jasności pikseli.
- */
 public final class Histogram {
 
     public static final int LEVELS = 256;
@@ -26,7 +23,6 @@ public final class Histogram {
     private Histogram() {
     }
 
-    //jasność piksela ARGB wg ITU-R BT.601: Y = 0.299R + 0.587G + 0.114B
     public static int luminance(int argb) {
         int r = (argb >> 16) & 0xFF;
         int g = (argb >> 8) & 0xFF;
@@ -35,7 +31,6 @@ public final class Histogram {
         return Math.max(0, Math.min(255, y));
     }
 
-    //tablica jasności (0-255) dla całego obrazu
     public static int[] toGray(ImageModel model) {
         int[] src = model.getPixels();
         int[] gray = new int[src.length];
@@ -45,7 +40,6 @@ public final class Histogram {
         return gray;
     }
 
-    //histogram wybranego kanału (256 kubełków)
     public static int[] compute(ImageModel model, Channel channel) {
         int[] hist = new int[LEVELS];
         for (int pixel : model.getPixels()) {
@@ -60,7 +54,6 @@ public final class Histogram {
         return hist;
     }
 
-    //histogram z gotowej tablicy jasności
     public static int[] compute(int[] gray) {
         int[] hist = new int[LEVELS];
         for (int v : gray) {
@@ -69,7 +62,6 @@ public final class Histogram {
         return hist;
     }
 
-    //histogram skumulowany (dystrybuanta)
     public static long[] cumulative(int[] hist) {
         long[] cdf = new long[hist.length];
         long sum = 0;

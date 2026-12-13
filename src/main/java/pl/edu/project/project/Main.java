@@ -16,8 +16,6 @@ public class Main extends Application {
         try {
             FXMLLoader loader = new FXMLLoader(Main.class.getResource("main-view.fxml"));
             BorderPane root = loader.load();
-
-            //pobranie kontroler i przekazujemy mu Stage
             MainController controller = loader.getController();
             controller.setPrimaryStage(primaryStage);
 
